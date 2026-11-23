@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chinese Learner – Learn Chinese</title>
+<meta name="description" content="Chrome and Edge extension: hover over Chinese characters to see pinyin and meanings (plus Sino-Vietnamese readings). Learn from YouTube, save words with HSK levels, practise writing characters, translate sentences." />
+<link rel="icon" href="../img/icon.png" />
+<style>
+  :root { --bg:#fff; --card:#f6f7f9; --text:#1f2328; --soft:#5b6470; --line:#e3e5e8; --accent:#d93025; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17191d; --card:#20232a; --text:#e6e8eb; --soft:#a3abb5; --line:#30353c; --accent:#ff6b5f; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:56px 16px 32px; }
+  header { display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+  header img { width:72px; height:72px; border-radius:16px; }
+  h1 { font-size:2em; line-height:1.2; margin:0; }
+  .lead { color:var(--soft); margin:6px 0 0; font-size:1.15em; }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:28px 0 0; }
+  .btn { display:inline-block; padding:11px 20px; border-radius:10px; text-decoration:none; font-weight:600; border:1px solid var(--line); color:var(--text); }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn.disabled { opacity:.55; pointer-events:none; }
+  .free { color:var(--soft); font-size:.9em; }
+  h2 { font-size:1.3em; margin:56px 0 18px; }
+  .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; padding:0; list-style:none; margin:0; }
+  .features li { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .features b { display:block; margin-bottom:4px; }
+  .features span { color:var(--soft); font-size:.95em; }
+  .also { margin:16px 0 0; color:var(--soft); font-size:.95em; }
+  /* Screenshots are taken at 2x. The width/height attributes on each <img> set the display size (about half the real size)
+     so all images look the same scale and the two cells in a row are roughly the same height. CSS does not set width:
+     doing so would override that size and stretch the image to fill the column. */
+  .shots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 22px; align-items:stretch; }
+  figure { margin:0; display:flex; flex-direction:column; min-width:0; }
+  figure.wide { grid-column:1 / -1; }
+  .frame { flex:1; display:grid; place-items:center; width:100%; margin:0 auto;
+    border:1px solid var(--line); border-radius:12px; background:var(--card); padding:12px; }
+  .frame img { display:block; max-width:100%; height:auto; border-radius:4px; }
+  figcaption { color:var(--soft); font-size:.9em; margin-top:10px; text-align:center; }
+  @media (max-width:760px) { .shots { grid-template-columns:1fr; } }
+  .note { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; color:var(--soft); }
+  footer { max-width:960px; margin:0 auto; padding:24px 16px 48px; border-top:1px solid var(--line); color:var(--soft); font-size:.9em; display:flex; gap:16px; flex-wrap:wrap; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <nav style="text-align:right; font-size:.9em; margin:-36px 0 16px;"><a href="../" hreflang="vi" lang="vi">Tiếng Việt</a></nav>
+  <header>
+    <img src="../img/icon.png" alt="" />
+    <div>
+      <h1>Chinese Learner</h1>
+      <p class="lead">Hover over a Chinese character and see what it means — right on the page you're reading.</p>
+    </div>
+  </header>
+
+  <!-- Edge: once Edge Add-ons approves the listing, replace href="#" with the store link and remove the "disabled" class. -->
+  <div class="cta">
+    <a class="btn primary" id="chrome-link" href="https://chromewebstore.google.com/detail/mbijknjkeodmphbffehipaflkolpmcap" target="_blank" rel="noopener">Add to Chrome</a>
+    <a class="btn disabled" id="edge-link" href="#">Add to Edge (coming soon)</a>
+    <span class="free">Free</span>
+  </div>
+
+  <h2>Features</h2>
+  <ul class="features">
+    <li><b>Hover to look up</b><span>Pinyin colour-coded by tone, Sino-Vietnamese reading, and meanings in Vietnamese and English.</span></li>
+    <li><b>For Vietnamese speakers: learn Chinese characters from Vietnamese news</b><span>Sino-Vietnamese (Hán Việt) words in the article are underlined: hover over “kinh tế” to see 经济.</span></li>
+    <li><b>Learn from YouTube</b><span>A subtitle panel next to the video, with pinyin and translations. Click a line to replay it, or use the A/S/D/W keys.</span></li>
+    <li><b>Your own wordbook</b><span>Save words with example sentences and HSK levels. Syncs across your devices and exports to Anki.</span></li>
+    <li><b>Practise writing characters</b><span>See stroke order, radicals and how each character is built, then write it yourself to test your memory.</span></li>
+    <li><b>AI reviews what you write</b><span>Paste some Chinese you wrote yourself; the AI tells you how a reader will understand it and suggests a more natural way to say it.</span></li>
+  </ul>
+  <p class="also">Works offline · Follows your system's light/dark theme · Word-by-word pronunciation</p>
+
+  <h2>Screenshots</h2>
+  <!-- These screenshots show the Vietnamese UI. English-UI screenshots will go in site/img/en/ (not created yet);
+       once they exist, point these src attributes at ../img/en/... instead of ../img/... -->
+  <div class="shots">
+    <figure><div class="frame"><img src="../img/hover.png" width="331" height="355" alt="Popup showing the pinyin, Sino-Vietnamese reading and meaning of the word 研究生" loading="lazy" /></div><figcaption>Hover over Chinese characters to see their meaning</figcaption></figure>
+    <figure><div class="frame"><img src="../img/hv-reverse.png" width="494" height="308" alt="A Vietnamese news article with Sino-Vietnamese words underlined; a popup shows the characters 经济 for the word kinh tế" loading="lazy" /></div><figcaption>For Vietnamese speakers reading Vietnamese news: hover over a Sino-Vietnamese word to see its Chinese characters</figcaption></figure>
+    <figure class="wide"><div class="frame"><img src="../img/youtube.png" width="1158" height="511" alt="A video page with the extension's subtitle panel in the right-hand column: each word has pinyin above it and a Vietnamese translation below, and the line currently playing is highlighted" loading="lazy" /></div><figcaption>On YouTube: the subtitle panel sits next to the video — pinyin, translations, and the current line highlighted automatically (the video shown is for illustration)</figcaption></figure>
+    <figure><div class="frame"><img src="../img/wordbook.png" width="300" height="450" alt="List of saved words, each with an HSK level label and an example sentence" loading="lazy" /></div><figcaption>Saved words, with HSK levels and example sentences</figcaption></figure>
+    <figure><div class="frame"><img src="../img/chars.png" width="460" height="404" alt="The character 说 with a writing practice box, pinyin, Sino-Vietnamese reading, stroke count, radical and character structure" loading="lazy" /></div><figcaption>Stroke order, radicals and character structure</figcaption></figure>
+    <figure class="wide"><div class="frame"><img src="../img/popup.png" width="520" height="476" alt="The translate box in the toolbar, translating a Chinese sentence into Vietnamese and English" loading="lazy" /></div><figcaption>Quick translation straight from the toolbar</figcaption></figure>
+    <figure class="wide"><div class="frame"><img src="../img/ai-check.png" width="646" height="725" alt="AI checking a Chinese email: a summary of how the client will understand it, four points to fix with explanations in Vietnamese, and a rewritten version" loading="lazy" /></div><figcaption>Paste some Chinese you wrote and the AI tells you how your client will read it, what's wrong (with explanations), and how to rewrite it</figcaption></figure>
+  </div>
+
+  <h2>Privacy</h2>
+  <p class="note">Word lookups happen on your device — the content of web pages isn't sent anywhere. Text is only sent out when you click translate or ask the AI. Your saved words live in <em>your own</em> Google Drive. Details in the <a href="privacy.html">Privacy Policy</a>.</p>
+</main>
+<footer>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="mailto:linhnv.haui@gmail.com">Contact</a>
+  <span>Data: CC-CEDICT, CVDICT (CC BY-SA 4.0), hanviet-pinyin-wordlist (MIT), Unihan, Make Me a Hanzi, hanzi-writer-data (Arphic Public License), complete-hsk-vocabulary (MIT).</span>
+</footer>
+</body>
+</html>
