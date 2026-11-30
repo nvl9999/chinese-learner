@@ -25,7 +25,7 @@
 <p><a href="./">← Chinese Learner</a></p>
 
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated: November 20, 2026</p>
+<p class="muted">Last updated: November 30, 2026</p>
 
 <p>Chinese Learner is an extension for Chrome and Microsoft Edge that helps you learn Chinese on the web pages you visit. This policy explains how the extension handles your data.</p>
 
@@ -53,6 +53,16 @@
   <li>If <strong>"Translate subtitles"</strong> is on (default: the interface language), the subtitle lines around the part currently playing are sent to Google Translate, at most 10 times per video. Translations are stored temporarily in the browser and deleted automatically when the browser is closed. You can turn translation off right in the panel, or turn off the whole feature in Settings → YouTube.</li>
   <li>The extension does not keep your watch history. When you save a word from the subtitles, the subtitle line and the video link (with the timestamp) are saved with that word.</li>
 </ul>
+
+<h2>Chinese Learner website</h2>
+<p>The extension can work together with our Chinese learning website at <a href="https://chinese-learner.vocabnix.com">https://chinese-learner.vocabnix.com</a>. Only pages on this address can communicate with the extension (declared in the manifest); no other website can.</p>
+<ul>
+  <li>When you open the website, the page may ask the extension for: the extension version, whether you are signed in with Google, and the <strong>account ID and email</strong> of the signed-in account (to check that the website and the extension use the same account). The extension <strong>never gives</strong> access tokens or the contents of your saved words list to the website.</li>
+  <li>The website reads and writes your saved words list on your own Google Drive (the same <code>vocab.json</code> file in the hidden folder) after you sign in with Google on the website itself. When the website has just written it, the page asks the extension to sync right away; when a sync changes your list, the extension tells the page (only the time of the change, not the contents).</li>
+  <li>The website may ask the extension to segment Chinese sentences into words or convert traditional characters to simplified, using the on-device dictionary. No text leaves the browser for this.</li>
+  <li>For YouTube videos embedded on the website, the extension reads the subtitle file the embedded player has already downloaded and passes the subtitle lines to the website page, as described in "YouTube subtitles" above. It does this only when the page containing the video is that website. The extension also tells the page when the word lookup popup opens or closes, so the page can pause or resume the video.</li>
+</ul>
+<p>Nothing in this section happens unless you open the website.</p>
 
 <h2>AI translation</h2>
 <p>Below each translation there is a <strong>"Retranslate with AI"</strong> button. Only when you click this button:</p>

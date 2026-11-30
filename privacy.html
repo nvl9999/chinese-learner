@@ -23,7 +23,7 @@
 <p><a href="./">← Chinese Learner</a> · <a href="en/privacy.html" hreflang="en" lang="en">English</a></p>
 
 <h1>Chính sách quyền riêng tư</h1>
-<p class="muted">Cập nhật lần cuối: 20/11/2026</p>
+<p class="muted">Cập nhật lần cuối: 30/11/2026</p>
 
 <p>Chinese Learner là extension cho Chrome và Microsoft Edge, giúp học tiếng Trung trên các trang web. Chính sách này giải thích extension xử lý dữ liệu của bạn như thế nào.</p>
 
@@ -51,6 +51,16 @@
   <li>Nếu bật <strong>"Dịch phụ đề"</strong> (mặc định: ngôn ngữ giao diện), các câu phụ đề quanh đoạn đang phát được gửi tới Google Translate, tối đa 10 lần cho mỗi video. Bản dịch được lưu tạm trong trình duyệt và tự xóa khi đóng trình duyệt. Bạn có thể tắt dịch ngay trong khung, hoặc tắt cả tính năng ở mục Cài đặt → YouTube.</li>
   <li>Extension không lưu lịch sử xem video. Khi bạn lưu một từ từ phụ đề, câu phụ đề và link video (kèm mốc giây) được lưu cùng từ đó.</li>
 </ul>
+
+<h2>Website Chinese Learner</h2>
+<p>Extension có thể làm việc cùng website học tiếng Trung của chúng tôi tại <a href="https://chinese-learner.vocabnix.com">https://chinese-learner.vocabnix.com</a>. Chỉ trang thuộc địa chỉ này mới liên lạc được với extension (khai báo trong manifest); trang web khác thì không.</p>
+<ul>
+  <li>Khi bạn mở website, trang có thể hỏi extension: phiên bản extension, bạn đã đăng nhập Google chưa, và <strong>mã tài khoản cùng email</strong> của tài khoản đang đăng nhập (để kiểm tra website và extension dùng cùng một tài khoản). Extension <strong>không đưa</strong> mã truy cập (token) hay nội dung danh sách từ đã lưu cho website.</li>
+  <li>Website tự đọc và ghi danh sách từ đã lưu trên Google Drive của bạn (cùng file <code>vocab.json</code> trong thư mục ẩn), sau khi bạn đăng nhập Google ngay trên website. Khi website vừa ghi xong, trang báo cho extension đồng bộ lại ngay; khi extension đồng bộ thấy danh sách thay đổi, extension báo cho trang (chỉ gửi thời điểm thay đổi, không gửi nội dung).</li>
+  <li>Website có thể nhờ extension tách từ hoặc đổi chữ phồn thể sang giản thể cho câu tiếng Trung, bằng từ điển trên máy. Việc này không gửi văn bản ra ngoài trình duyệt.</li>
+  <li>Với video YouTube nhúng trên website, extension đọc lại file phụ đề mà trình phát nhúng đã tải về và chuyển các câu phụ đề cho trang website, giống như mục "Phụ đề YouTube" ở trên. Extension chỉ làm việc này khi trang chứa video là website trên. Extension cũng báo cho trang biết khi popup tra từ mở hay đóng, để trang tự dừng hoặc phát tiếp video.</li>
+</ul>
+<p>Không mở website thì không có gì ở mục này xảy ra.</p>
 
 <h2>Dịch bằng AI</h2>
 <p>Dưới mỗi bản dịch có nút <strong>"Dịch lại bằng AI"</strong>. Chỉ khi bạn bấm nút này:</p>
